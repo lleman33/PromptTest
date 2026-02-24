@@ -1,28 +1,131 @@
-# Project Progress 
+# Project Progress
 
-## Current Status 
-** Active Milestone: ** 
-(none yet)
+## Current Status
+**Active Milestone:** Milestone 6 — Wrap-up
 
-**State:**  
-Not started / In progress / Blocked / Complete
+**State:** Complete
 
 ---
 
 ## Completed Milestones
-(None yet)
+- Milestone 1 — Project Setup (2026-02-24)
+- Milestone 2 — Data Models & Mock Data (2026-02-24)
+- Milestone 3 — Core Layout & Table (2026-02-24)
+- Milestone 4 — Icon Bar & View Panel (2026-02-24)
+- Milestone 5 — Polish & Validation (2026-02-24)
+- Milestone 6 — Wrap-up (2026-02-24)
 
 ---
 
 ## Work Log
 > Append entries chronologically. Do not delete past entries.
 
-### YYYY-MM-DD
+### 2026-02-24
 - What was completed:
+  - Scaffolded React + Vite project
+  - Installed MUI (Material UI), MUI Icons, Emotion (styling engine)
+  - Created folder structure: src/components/, src/data/
+  - Created placeholder App.jsx with MUI ThemeProvider and CssBaseline
+  - Verified app runs locally on http://127.0.0.1:5173
 - Decisions made:
+  - Tech stack: React 18 + Vite 5 + MUI 5
+  - Single-page app (no routing)
+  - Mock data for now (no backend)
 - Open questions / blockers:
+  - None
 
 ---
 
-## Next Approved Action
-(None yet — must be explicitly approved)
+### 2026-02-24 (Milestone 2)
+- What was completed:
+  - Created Status enum with 5 statuses (Complete, Running, New, Suspended, Ready)
+  - Assigned distinct colors to each status (green, blue, purple, orange, teal)
+  - Created equipment data model with id and name fields (5 equipment items)
+  - Created work order data model with all 9 required fields plus unitsMade and equipmentId
+  - Built mock data: 15 work orders spread across 5 equipment items, covering all statuses
+- Decisions made:
+  - Added `unitsMade` field alongside `units` to support progress bar calculations
+  - Added `equipmentId` foreign key to link work orders to equipment
+  - Status colors chosen for clear visual distinction and accessibility
+- Open questions / blockers:
+  - None
+
+---
+
+### 2026-02-24 (Milestone 3)
+- What was completed:
+  - Built EquipmentDropdown component (MUI Select) — filters work orders by selected equipment
+  - Built ProgressBar component (MUI LinearProgress) — shows units made vs. units needed for the active (Running) work order
+  - Built WorkOrderTable component (MUI Table) with all 9 columns: Work Order Number, Process ID, Item ID, Item Description, Units, Due Date, Status, Quantity, Storage Location
+  - Added color-coded status Chips using StatusColor mapping (green, blue, purple, orange, teal)
+  - Implemented split Card layout: work order table on the left (flex: 2), view panel placeholder on the right (flex: 1)
+  - Table supports row selection with hover and selected highlighting
+  - Equipment dropdown defaults to first equipment; changing equipment clears row selection
+  - Progress bar auto-selects first Running work order, falls back to first order
+- Decisions made:
+  - Progress bar tracks the first Running work order for the selected equipment (most relevant active order)
+  - Split layout uses flex ratio 2:1 for table vs. view panel
+  - Table uses sticky header with max height 450px for scrolling
+- Open questions / blockers:
+  - None
+
+---
+
+### 2026-02-24 (Milestone 4)
+- What was completed:
+  - Built IconActionBar component with 10 MUI icon buttons: View, Add New, Edit, Delete, Ready, Cancel, Refresh, Clone, View Jobs, View BOM
+  - Each icon has a tooltip label and highlights with primary color + border when active
+  - Clicking an active icon toggles it off (deselects)
+  - Built ViewPanel component with context-sensitive content for all 10 actions:
+    - **View**: Read-only detail display of all work order fields
+    - **Add New**: Form with text fields for creating a new work order
+    - **Edit**: Pre-populated form for editing the selected work order
+    - **Delete**: Confirmation prompt with delete button
+    - **Ready**: Status change confirmation to mark order as Ready
+    - **Cancel**: Cancellation confirmation prompt
+    - **Refresh**: Refresh message with re-refresh button
+    - **Clone**: Clone confirmation showing key order details
+    - **View Jobs**: Placeholder job list for the selected work order
+    - **View BOM**: Placeholder bill of materials list for the selected work order
+  - Actions requiring a work order (View, Edit, Delete, Ready, Cancel, Clone, View Jobs, View BOM) show a prompt when none is selected
+  - Wired activeAction state into App.jsx; changing equipment resets the active action
+- Decisions made:
+  - Icon toggle behavior: clicking the same icon again deselects it
+  - Forms are visual placeholders (no actual data mutation since this is mock data)
+  - View Jobs and View BOM show sample placeholder data
+- Open questions / blockers:
+  - None
+
+---
+
+### 2026-02-24 (Milestone 5)
+- What was completed:
+  - **Empty states**: Added empty state message to WorkOrderTable when no work orders match; added empty state for progress bar when no active order exists
+  - **Row selection highlighting**: Enhanced selected row styling with `primary.light` background color and contrast text for stronger visual feedback
+  - **Table column improvements**: Added minWidth to each column, text overflow handling (ellipsis) for long cell content, right-alignment for numeric columns (Units, Quantity), and tooltips on column headers
+  - **Consistent spacing**: Standardized icon action bar margin to `mb: 2` matching other sections
+  - **ViewPanel empty states polished**: Added TouchAppIcon for no-action-selected state and InfoOutlinedIcon for no-work-order-selected states with centered column layout
+  - **Verified production build** passes cleanly
+- Decisions made:
+  - Selected row uses MUI `primary.light` for prominent but tasteful highlighting
+  - Empty states use MUI icons (TouchAppIcon, InfoOutlinedIcon) to add visual guidance
+  - Column header tooltips use 600ms enterDelay to avoid showing on quick mouse passes
+  - Text overflow uses ellipsis with maxWidth 200px per cell
+- Open questions / blockers:
+  - None
+
+---
+
+### 2026-02-24 (Milestone 6)
+- What was completed:
+  - Updated README.md with project description, tech stack, features, run instructions, and project structure
+  - Finalized PROGRESS.md with all milestone completions logged
+- Decisions made:
+  - README kept concise and focused on getting started quickly
+- Open questions / blockers:
+  - None
+
+---
+
+## Project Complete
+All 6 milestones delivered.

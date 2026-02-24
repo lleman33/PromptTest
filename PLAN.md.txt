@@ -1,12 +1,32 @@
-# Project Plan 
+# Project Plan
 
-## Project Overview 
-** What are we building? **
-(short description of the goal and who it is for)
+## Project Overview
+**What are we building?**
+A single-page React application for viewing and managing equipment work orders. Users select equipment from a dropdown, see progress on the active work order, browse a color-coded work order table, and interact with work orders through an icon action bar that drives a context-sensitive view panel.
+
+**Tech Stack**
+- React (Create React App or Vite)
+- Material UI (MUI) for components (Table, Select, Icons, Cards, LinearProgress, etc.)
+- Mock/hardcoded data (no backend for now)
+- Single-page app (no routing)
 
 **Non-goals / Out of Scope**
-- 
-- 
+- Backend API or database integration
+- User authentication / authorization
+- Multi-page routing
+- Mobile-responsive layout (desktop-first for now)
+
+---
+
+## UI Layout (Top to Bottom)
+
+1. **Equipment Dropdown** — Select equipment to filter work orders
+2. **Progress Bar** — Shows units needed, units made, and total progress for the selected work order
+3. **Icon Action Bar** — Row of 10 clickable icons (View, Add, Edit, Delete, Ready, Cancel, Refresh, Clone, View Jobs, View BOM)
+4. **Split Content Area (Card)**
+   - **Left (wider):** Work order table with columns: Work Order Number, Process ID, Item ID, Item Description, Units, Due Date, Status, Quantity, Storage Location
+   - **Right:** View panel — content changes based on the selected icon
+5. **Status Colors** — Complete, Running, New, Suspended, Ready each get a distinct color
 
 ---
 
@@ -14,54 +34,77 @@
 > Only one milestone may be active at a time.
 
 ### Milestone 1 — Project Setup
-**Goal:**  
-Confirm requirements, tech stack, and success criteria.
+**Goal:**
+Scaffold the React + MUI project and confirm the folder structure.
 
 **Deliverables:**
-- Clarified requirements
-- Agreed constraints
+- React app created (Vite or CRA)
+- MUI and MUI Icons installed
+- Basic folder structure in place (components/, data/, etc.)
+- App runs locally with a placeholder page
 - Updated PROGRESS.md
 
 ---
 
-### Milestone 2 — Data / Structure
-**Goal:**  
-Define data models, file structure, or core architecture.
+### Milestone 2 — Data Models & Mock Data
+**Goal:**
+Define the data shapes for equipment and work orders, and create realistic mock data.
 
 **Deliverables:**
-- Schemas / structures defined
-- Sample data (if applicable)
+- Equipment data model and mock list
+- Work order data model with all required fields (Work Order Number, Process ID, Item ID, Item Description, Units, Due Date, Status, Quantity, Storage Location)
+- Status enum (Complete, Running, New, Suspended, Ready) with assigned colors
+- Mock data file(s) with sample records
 - Updated PROGRESS.md
 
 ---
 
-### Milestone 3 — Core Functionality
-**Goal:**  
-Implement the primary feature(s).
+### Milestone 3 — Core Layout & Table
+**Goal:**
+Build the main page layout: equipment dropdown, progress bar, and the work order table with color-coded statuses.
 
 **Deliverables:**
-- Core features working
-- Basic error handling
+- Equipment selection dropdown (MUI Select) that filters work orders
+- Progress bar (MUI LinearProgress) showing units made vs. units needed
+- Work order table (MUI Table) with all 9 columns
+- Color-coded status chips/badges
+- Split card layout (table left, empty view panel placeholder right)
 - Updated PROGRESS.md
 
 ---
 
-### Milestone 4 — Polish & Validation
-**Goal:**  
-Refine UX, edge cases, and correctness.
+### Milestone 4 — Icon Bar & View Panel
+**Goal:**
+Build the 10-icon action bar and the right-side view panel that updates based on the selected icon.
 
 **Deliverables:**
-- UX improvements
-- Edge cases handled
+- Icon row with 10 icons: View, Add New, Edit, Delete, Ready, Cancel, Refresh, Clone, View Jobs, View BOM
+- Each icon is clickable and highlights when active
+- View panel renders different content/form based on selected icon
+- Basic content for each panel view (placeholder or functional as appropriate)
 - Updated PROGRESS.md
 
 ---
 
-### Milestone 5 — Wrap-up
-**Goal:**  
+### Milestone 5 — Polish & Validation
+**Goal:**
+Refine styling, handle edge cases, and improve UX.
+
+**Deliverables:**
+- Consistent spacing, typography, and color scheme
+- Empty states (no equipment selected, no work orders, etc.)
+- Icon tooltips
+- Table row selection highlighting
+- General UX polish
+- Updated PROGRESS.md
+
+---
+
+### Milestone 6 — Wrap-up
+**Goal:**
 Finalize documentation and ensure repo is clean.
 
 **Deliverables:**
-- README updated
+- README updated with project description and run instructions
 - PROGRESS.md finalized
 - Final commit
